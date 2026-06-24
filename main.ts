@@ -1,12 +1,93 @@
 namespace SpriteKind {
     export const Chamberto = SpriteKind.create()
 }
+controller.right.onEvent(ControllerButtonEvent.Released, function () {
+    Chamberto.setImage(img`
+        . . . . f f f f . . . . 
+        . . f f e e e e f f . . 
+        . f f e e e e e e f f . 
+        f f f f 4 e e e f f f f 
+        f f f 4 4 4 e e f f f f 
+        f f f 4 4 4 4 e e f f f 
+        f 4 e 4 4 4 4 4 4 e 4 f 
+        f 4 4 f f 4 4 f f 4 4 f 
+        f e 4 d d d d d d 4 e f 
+        . f e d d b b d d e f . 
+        . f f e 4 4 4 4 e f f . 
+        e 4 f 8 e 4 4 e 8 f 4 e 
+        4 d f 8 4 4 4 4 8 f d 4 
+        4 4 f 8 8 8 8 8 8 f 4 4 
+        . . . f f f f f f . . . 
+        . . . f f . . f f . . . 
+        `)
+})
+controller.left.onEvent(ControllerButtonEvent.Released, function () {
+    Chamberto.setImage(img`
+        . . . . f f f f . . . . 
+        . . f f e e e e f f . . 
+        . f f e e e e e e f f . 
+        f f f f 4 e e e f f f f 
+        f f f 4 4 4 e e f f f f 
+        f f f 4 4 4 4 e e f f f 
+        f 4 e 4 4 4 4 4 4 e 4 f 
+        f 4 4 f f 4 4 f f 4 4 f 
+        f e 4 d d d d d d 4 e f 
+        . f e d d b b d d e f . 
+        . f f e 4 4 4 4 e f f . 
+        e 4 f 8 e 4 4 e 8 f 4 e 
+        4 d f 8 4 4 4 4 8 f d 4 
+        4 4 f 8 8 8 8 8 8 f 4 4 
+        . . . f f f f f f . . . 
+        . . . f f . . f f . . . 
+        `)
+})
 scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miM`, function (sprite, location) {
     game.showLongText("Encuentra mi herramienta,por favor!", DialogLayout.Bottom)
     tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
 })
+controller.anyButton.onEvent(ControllerButtonEvent.Released, function () {
+    Chamberto.setImage(img`
+        . . . . f f f f . . . . 
+        . . f f e e e e f f . . 
+        . f f e e e e e e f f . 
+        f f f f 4 e e e f f f f 
+        f f f 4 4 4 e e f f f f 
+        f f f 4 4 4 4 e e f f f 
+        f 4 e 4 4 4 4 4 4 e 4 f 
+        f 4 4 f f 4 4 f f 4 4 f 
+        f e 4 d d d d d d 4 e f 
+        . f e d d b b d d e f . 
+        . f f e 4 4 4 4 e f f . 
+        e 4 f 8 e 4 4 e 8 f 4 e 
+        4 d f 8 4 4 4 4 8 f d 4 
+        4 4 f 8 8 8 8 8 8 f 4 4 
+        . . . f f f f f f . . . 
+        . . . f f . . f f . . . 
+        `)
+})
+controller.right.onEvent(ControllerButtonEvent.Pressed, function () {
+    animation.runImageAnimation(
+    Chamberto,
+    assets.animation`fh`,
+    200,
+    false
+    )
+})
 scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miMosaico0`, function (sprite, location) {
     tiles.placeOnTile(Chamberto, tiles.getTileLocation(17, 13))
+})
+controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
+    animation.runImageAnimation(
+    Chamberto,
+    assets.animation`myAnim`,
+    200,
+    false
+    )
+})
+scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miMosaico5`, function (sprite, location) {
+    info.changeScoreBy(1)
+    game.showLongText("Gracias!", DialogLayout.Bottom)
+    tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
 })
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     if (Chamberto.isHittingTile(CollisionDirection.Bottom)) {
@@ -160,3 +241,4 @@ scene.cameraFollowSprite(Chamberto)
 tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
 Chamberto.ay = 400
 let misión_1 = 0
+info.setScore(0)
