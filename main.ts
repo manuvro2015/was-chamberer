@@ -2,17 +2,17 @@ namespace SpriteKind {
     export const Chamberto = SpriteKind.create()
 }
 scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miM`, function (sprite, location) {
-    misión_1 = 1
-    if (1 == misión_1) {
-        game.showLongText("Encuentra mi herramienta,por favor!", DialogLayout.Bottom)
-    }
+    game.showLongText("Encuentra mi herramienta,por favor!", DialogLayout.Bottom)
+    tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
+})
+scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miMosaico0`, function (sprite, location) {
+    tiles.placeOnTile(Chamberto, tiles.getTileLocation(17, 13))
 })
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     if (Chamberto.isHittingTile(CollisionDirection.Bottom)) {
         Chamberto.vy = -145
     }
 })
-let misión_1 = 0
 let Chamberto: Sprite = null
 Chamberto = sprites.create(img`
     . . . . f f f f . . . . 
@@ -157,6 +157,6 @@ scene.setBackgroundImage(img`
 tiles.setCurrentTilemap(tilemap`nivel1`)
 controller.moveSprite(Chamberto, 100, 0)
 scene.cameraFollowSprite(Chamberto)
-tiles.placeOnTile(Chamberto, tiles.getTileLocation(8, 18))
+tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
 Chamberto.ay = 400
-misión_1 = 0
+let misión_1 = 0
