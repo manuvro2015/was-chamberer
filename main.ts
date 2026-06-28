@@ -87,12 +87,39 @@ controller.left.onEvent(ControllerButtonEvent.Pressed, function () {
 scene.onOverlapTile(SpriteKind.Chamberto, assets.tile`miMosaico5`, function (sprite, location) {
     info.changeScoreBy(1)
     game.showLongText("Gracias!", DialogLayout.Bottom)
-    tiles.placeOnTile(Chamberto, tiles.getTileLocation(5, 18))
+    tiles.placeOnTile(Chamberto, tiles.getTileLocation(28, 11))
+    tiles.setTileAt(location, assets.tile`transparency16`)
 })
 controller.up.onEvent(ControllerButtonEvent.Pressed, function () {
     if (Chamberto.isHittingTile(CollisionDirection.Bottom)) {
         Chamberto.vy = -145
     }
+    animation.runImageAnimation(
+    Chamberto,
+    assets.animation`animacíon salto chambero`,
+    100,
+    false
+    )
+})
+controller.up.onEvent(ControllerButtonEvent.Released, function () {
+    Chamberto.setImage(img`
+        . . . . f f f f . . . . 
+        . . f f e e e e f f . . 
+        . f f e e e e e e f f . 
+        f f f f 4 e e e f f f f 
+        f f f 4 4 4 e e f f f f 
+        f f f 4 4 4 4 e e f f f 
+        f 4 e 4 4 4 4 4 4 e 4 f 
+        f 4 4 f f 4 4 f f 4 4 f 
+        f e 4 d d d d d d 4 e f 
+        . f e d d b b d d e f . 
+        . f f e 4 4 4 4 e f f . 
+        e 4 f 8 e 4 4 e 8 f 4 e 
+        4 d f 8 4 4 4 4 8 f d 4 
+        4 4 f 8 8 8 8 8 8 f 4 4 
+        . . . f f f f f f . . . 
+        . . . f f . . f f . . . 
+        `)
 })
 let Chamberto: Sprite = null
 Chamberto = sprites.create(img`
